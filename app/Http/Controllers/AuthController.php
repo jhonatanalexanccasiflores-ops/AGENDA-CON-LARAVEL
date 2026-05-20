@@ -11,7 +11,7 @@ class AuthController extends Controller
     public function loginForm()
     {
         if (session()->has('usuario')) {
-            return redirect('/agenda');
+            return redirect('/welcome');
         }
 
         return view('login');
@@ -27,7 +27,7 @@ class AuthController extends Controller
 
             session(['usuario' => $user]);
 
-            return redirect('/agenda')
+            return redirect('/welcome')
                 ->with('success', '👋 Bienvenido ' . $user->nombre);
         }
 
